@@ -4,10 +4,13 @@ require_once __DIR__ . "/../../config/conexion.php";
 
 class Producto
 {
+    // Propiedad para almacenar la conexión a la base de datos
     private $conexion;
 
+    //El constructor se ejecuta automáticamente cuando se crea un nuevo objeto.
     public function __construct()
     {
+        //Cuando se cree un Producto, automáticamente se conectará a la base de datos.
         $this->conexion = Conexion::conectar();
     }
 
@@ -28,9 +31,18 @@ class Producto
             ORDER BY productos.id DESC
         ";
 
+        // Preparamos la consulta SQL antes de ejecutarla.
+        // Esto permite que PDO revise y prepare la instrucción que enviará a la base de datos.
         $stmt = $this->conexion->prepare($sql);
+        // Ejecutamos la consulta preparada.
+        // En este momento PHP le pide los datos a MySQL.
         $stmt->execute();
 
+        // Obtenemos todos los resultados de la consulta.
+        // fetchAll() trae todos los registros encontrados.
+        // PDO::FETCH_ASSOC hace que los datos se devuelvan como arreglo asociativo,
+        // es decir, usando el nombre de las columnas.
+        // Ejemplo: $producto["nombre"], $producto["precio"], $producto["stock"].
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
